@@ -35,7 +35,7 @@ header span{font-size:12.5px;opacity:.85}
 .langs button{min-height:36px;min-width:36px;padding:0 6px;border:0;background:transparent;color:#fff;font-size:13px;font-weight:700;border-radius:8px}
 .langs button[aria-pressed="true"]{background:#fff;color:#7b1e34}
 main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 24px}
-nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav{flex:none;display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 nav button{border:0;background:transparent;padding:4px 0;min-height:52px;font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current="page"]{color:var(--brand);font-weight:700;background:var(--blush)}
@@ -89,6 +89,14 @@ h2:first-child{margin-top:2px}
 #toast button{background:transparent;color:inherit;border-color:currentColor;min-height:36px}
 label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
 label>input,label>select,label>textarea{color:var(--ink);font-size:16px}
+.ckseg button small{display:block;font-size:11px;font-weight:400;opacity:.8}
+.ck{display:flex;gap:6px;margin-bottom:6px}
+.ckb{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:left;min-height:52px}
+.ckb i{flex:none;width:24px;height:24px;border:2px solid var(--muted);border-radius:7px;display:grid;place-items:center;font-style:normal;font-weight:800}
+.ckb[aria-pressed="true"] i{background:var(--ok);border-color:var(--ok);color:#fff}
+.ckb[aria-pressed="true"] i::after{content:'✓'}
+.ckb[aria-pressed="true"] span{text-decoration:line-through;color:var(--muted)}
+@media (max-height:500px){.sticky{position:static}header{padding-top:calc(3px + env(safe-area-inset-top));padding-bottom:3px}header img{width:34px;height:34px}header span{display:none}nav button{min-height:44px}}
 </style>
 </head>
 <body>
@@ -107,12 +115,12 @@ label>input,label>select,label>textarea{color:var(--ink);font-size:16px}
 <script>'use strict';
 /* ---------- language ---------- */
 const L = {
-en:{sub:'Pokédex follow-up',home:'Overview',dex:'Pokédex',medals:'Medals',buddy:'Buddy',more:'More',
+en:{sub:'Pokédex follow-up',check:'Event',ph:['Before','At event','After'],ckReset:'New event: untick all',ckNew:'Your own item',ckAdd:'Add',ckFin:'Done editing',ckRestore:'Restore standard list',ckGroup:'Before cleanup / transfer: check and tag',home:'Overview',dex:'Pokédex',medals:'Medals',buddy:'Buddy',more:'More',
  registered:'species caught',of:'of',next:'Next medals in reach',closeBuddy:'Buddies closest to Best Buddy',cats:'Collections',regs:'Regions',
  noSave:'This browser does not keep your entries.',
  search:'Name or number',list:'List',quick:'Quick mark',all:'All',allReg:'All regions',miss:'Missing',have:'Marked',notCaught:'Not caught',missX:'Missing: ',
  numbers:'Enter numbers',markAll:'Mark all shown',string:'Game search text',caught:'Caught',genderless:'Genderless',showAll:'Show all fields',showFit:'Only matching fields',
- prev:'Previous',nxt:'Next',close:'Close',cancel:'Cancel',ok:'OK',save:'Save',del:'Delete',undo:'Undo',marked:'marked',removed:'removed',nothing:'Nothing to show.',
+ prev:'Previous',nxt:'Next',close:'Close',cancel:'Cancel',ok:'OK',save:'Save',del:'Delete',undo:'Undo',marked:'marked',removed:'removed',nothing:'Nothing to show.',wide:r=>`Not in ${r}. Matches from all regions:`,
  confirmAll:n=>`Mark ${n} species?`,numHelp:'Example: 1-151, 200, 245-250',mark:'Mark',unmark:'Unmark',skipped:n=>`${n} not applicable`,
  near:'Nearly done',order:'Default order',left:'left',done:'done',current:'Current value (from the game)',target:'Target',fromDex:n=>`${n} caught in the app Pokédex`,
  missNums:'Missing dex numbers (optional)',fill:'Mark rest of region as caught',addMedal:'Add medal',name:'Name',
@@ -123,12 +131,12 @@ en:{sub:'Pokédex follow-up',home:'Overview',dex:'Pokédex',medals:'Medals',budd
  sMine:'You have it in the game but have not ticked it here: paste into your Pokémon storage.',sNums:'Numbers you still need: send to friends to check what they can trade.',sCopy:'Copy',copied:'Copied',sNone:'Nothing missing here.',sLang:'The keywords are for an English game. Numbers work in every language.',
  disc:'Private fan tool. Not affiliated with Niantic, Scopely, Nintendo or The Pokémon Company.',denom:'Totals follow the main-series games. Not everything is released in Pokémon GO yet.',
  cat:['♂ Male','♀ Female','Shiny','100 %','Lucky','XXL','XXS','Shadow','Purified','Dynamax','Gigantamax','Alola ♂','Alola ♀','Alola Shiny','Galar ♂','Galar ♀','Galar Shiny','Mega ♂','Mega ♀','Mega Shiny']},
-de:{sub:'Pokédex-Follow-up',home:'Übersicht',dex:'Pokédex',medals:'Medaillen',buddy:'Buddy',more:'Mehr',
+de:{sub:'Pokédex-Follow-up',check:'Event',ph:['Vorher','Beim Event','Danach'],ckReset:'Neues Event: alle Häkchen löschen',ckNew:'Eigener Punkt',ckAdd:'Dazu',ckFin:'Fertig',ckRestore:'Standardliste wiederherstellen',ckGroup:'Vor dem Aufräumen und Verschicken: prüfen und taggen',home:'Übersicht',dex:'Pokédex',medals:'Medaillen',buddy:'Buddy',more:'Mehr',
  registered:'Arten gefangen',of:'von',next:'Nächste Medaillen in Reichweite',closeBuddy:'Buddys kurz vor „Bester Buddy“',cats:'Sammlungen',regs:'Regionen',
  noSave:'Dieser Browser speichert deine Einträge nicht.',
  search:'Name oder Nummer',list:'Liste',quick:'Schnellerfassung',all:'Alle',allReg:'Alle Regionen',miss:'Fehlt',have:'Markiert',notCaught:'Nicht gefangen',missX:'Fehlt: ',
  numbers:'Nummern eingeben',markAll:'Alle angezeigten',string:'Suchtext fürs Spiel',caught:'Gefangen',genderless:'Geschlechtslos',showAll:'Alle Felder zeigen',showFit:'Nur passende Felder',
- prev:'Zurück',nxt:'Weiter',close:'Schließen',cancel:'Abbrechen',ok:'OK',save:'Speichern',del:'Löschen',undo:'Rückgängig',marked:'markiert',removed:'entfernt',nothing:'Nichts anzuzeigen.',
+ prev:'Zurück',nxt:'Weiter',close:'Schließen',cancel:'Abbrechen',ok:'OK',save:'Speichern',del:'Löschen',undo:'Rückgängig',marked:'markiert',removed:'entfernt',nothing:'Nichts anzuzeigen.',wide:r=>`Nicht in ${r}. Treffer aus allen Regionen:`,
  confirmAll:n=>`${n} Arten markieren?`,numHelp:'Beispiel: 1-151, 200, 245-250',mark:'Abhaken',unmark:'Entfernen',skipped:n=>`${n} nicht möglich`,
  near:'Fast geschafft',order:'Standardreihenfolge',left:'fehlen',done:'geschafft',current:'Aktueller Stand (aus dem Spiel)',target:'Ziel',fromDex:n=>`${n} im Pokédex der App gefangen`,
  missNums:'Fehlende Pokédex-Nummern (optional)',fill:'Rest der Region als gefangen markieren',addMedal:'Medaille hinzufügen',name:'Name',
@@ -139,12 +147,12 @@ instT:'App installieren',instX:'iPhone: Teilen → Zum Home-Bildschirm. Android:
  sMine:'Im Spiel vorhanden, hier noch nicht abgehakt: im Pokémon-Speicher einfügen.',sNums:'Nummern, die dir noch fehlen: an Freunde schicken, damit sie nach Tauschbarem suchen.',sCopy:'Kopieren',copied:'Kopiert',sNone:'Hier fehlt nichts.',sLang:'Die Schlagwörter gelten für ein englisches Spiel. Nummern gehen in jeder Sprache.',
  disc:'Privates Fan-Tool. Keine Verbindung zu Niantic, Scopely, Nintendo oder The Pokémon Company.',denom:'Gesamtzahlen nach den Hauptspielen. In Pokémon GO ist noch nicht alles erschienen.',
  cat:['♂ Männlich','♀ Weiblich','Schillernd','100 %','Glücks','XXL','XXS','Crypto','Erlöst','Dynamax','Gigadynamax','Alola ♂','Alola ♀','Alola Schillernd','Galar ♂','Galar ♀','Galar Schillernd','Mega ♂','Mega ♀','Mega Schillernd']},
-it:{sub:'Follow-up del Pokédex',home:'Riepilogo',dex:'Pokédex',medals:'Medaglie',buddy:'Compagno',more:'Altro',
+it:{sub:'Follow-up del Pokédex',check:'Evento',ph:['Prima','All’evento','Dopo'],ckReset:'Nuovo evento: togli tutte le spunte',ckNew:'Voce personale',ckAdd:'Aggiungi',ckFin:'Fine',ckRestore:'Ripristina la lista standard',ckGroup:'Prima di fare pulizia o trasferire: controlla ed etichetta',home:'Riepilogo',dex:'Pokédex',medals:'Medaglie',buddy:'Compagno',more:'Altro',
  registered:'specie catturate',of:'di',next:'Prossime medaglie a portata di mano',closeBuddy:'Compagni più vicini al livello massimo',cats:'Collezioni',regs:'Regioni',
  noSave:'Questo browser non conserva i tuoi dati.',
  search:'Nome o numero',list:'Lista',quick:'Spunta rapida',all:'Tutti',allReg:'Tutte le regioni',miss:'Mancanti',have:'Spuntati',notCaught:'Non catturati',missX:'Manca: ',
  numbers:'Inserisci numeri',markAll:'Tutti i visibili',string:'Testo di ricerca per il gioco',caught:'Catturato',genderless:'Senza sesso',showAll:'Mostra tutti i campi',showFit:'Solo campi pertinenti',
- prev:'Precedente',nxt:'Successivo',close:'Chiudi',cancel:'Annulla',ok:'OK',save:'Salva',del:'Elimina',undo:'Annulla',marked:'spuntati',removed:'rimossi',nothing:'Niente da mostrare.',
+ prev:'Precedente',nxt:'Successivo',close:'Chiudi',cancel:'Annulla',ok:'OK',save:'Salva',del:'Elimina',undo:'Annulla',marked:'spuntati',removed:'rimossi',nothing:'Niente da mostrare.',wide:r=>`Non in ${r}. Risultati da tutte le regioni:`,
  confirmAll:n=>`Spuntare ${n} specie?`,numHelp:'Esempio: 1-151, 200, 245-250',mark:'Spunta',unmark:'Togli',skipped:n=>`${n} non possibili`,
  near:'Quasi fatte',order:'Ordine standard',left:'mancano',done:'completata',current:'Valore attuale (dal gioco)',target:'Obiettivo',fromDex:n=>`${n} catturati nel Pokédex dell’app`,
  missNums:'Numeri mancanti del Pokédex (facoltativo)',fill:'Segna il resto della regione come catturato',addMedal:'Aggiungi medaglia',name:'Nome',
@@ -180,11 +188,13 @@ const MEDALS = [
  ['Paldea',103,'Paldea','Paldea species caught','Gefangene Paldea-Arten','Specie di Paldea catturate'],
  ['Friend finder',50,null,'Trainers you referred','Von dir geworbene Trainer','Allenatori che hai invitato']
 ];
+/* event checklist: id, phase, en, de, it */
+const CHECK = [["b1",0,"Download assets","Spieldaten herunterladen","Scarica i dati di gioco"],["b2",0,"Catch up on opening and sending gifts","Geschenke öffnen und verschicken","Apri e invia i regali arretrati"],["b3",0,"Charge phone, power bank, iPad, flashlight","Laden: Handy, Powerbank, iPad, Taschenlampe","Carica telefono, powerbank, iPad, torcia"],["b4",0,"Pack bag: this list, tissues, wearable light, glasses wipe, fingerless gloves, water, extra cables, power bank","Tasche packen: Merkzettel, Taschentücher, Ansteck-Licht, Brillentuch, fingerlose Handschuhe, Wasser, Ersatzkabel, Powerbank","Prepara la borsa: promemoria, fazzoletti, luce da indossare, panno per occhiali, guanti senza dita, acqua, cavi di scorta, powerbank"],["b5",0,"Check research tasks","Forschungsaufgaben prüfen","Controlla le ricerche"],["b6",0,"Enough room in item bag and Pokémon storage","Genug Platz im Beutel und im Pokémon-Lager","Spazio sufficiente nella borsa e nel deposito"],["b7",0,"Check the bonuses of the event days","Boni der Event-Tage nachsehen","Controlla i bonus dei giorni dell’evento"],["b8",0,"Eggs in incubators","Eier in die Brutmaschinen","Uova nelle incubatrici"],["e1",1,"Turn on gadget","Gadget einschalten","Accendi il gadget"],["e2",1,"Incubate an egg","Ei ausbrüten lassen","Metti un uovo in incubazione"],["e3",1,"Check in on Campfire","In Campfire einchecken","Fai il check-in su Campfire"],["e4",1,"Do the first Campfire research task to start the research","Erste Campfire-Aufgabe erledigen, damit die Forschung startet","Completa il primo compito Campfire per avviare la ricerca"],["e5",1,"Set buddy (bounce back, special evolution required)","Buddy setzen (ggf. wechseln, Spezialentwicklung)","Imposta il compagno (cambia se serve per un’evoluzione speciale)"],["e6",1,"Feed buddy so it appears on the map","Buddy füttern, damit er auf der Karte erscheint","Dai da mangiare al compagno perché appaia sulla mappa"],["e7",1,"Mega Evolve a Pokémon of the right type","Pokémon mit passendem Typ mega-entwickeln","Megaevolvi un Pokémon del tipo adatto"],["e8",1,"Turn on incense","Rauch zünden","Attiva l’aroma"],["e9",1,"Turn on lure module","Lockmodul setzen","Attiva il Modulo Esca"],["e10",1,"Repeat all for the second account on iPad","Alles für das Zweitkonto auf dem iPad wiederholen","Ripeti tutto con il secondo account sull’iPad"],["e11",1,"Make a party between iPad and phone","Party zwischen iPad und Handy bilden","Crea un party tra iPad e telefono"],["e12",1,"Lucky egg and star piece once the party is set up","Glücks-Ei und Sternenstück, sobald die Party steht","Fortunuovo e pezzo stella quando il party è pronto"],["e13",1,"Set alarms: incense, walking and surprise encounters with buddy, research progress, evolution requirements","Wecker stellen: Rauch, Laufen und Überraschungen mit Buddy, Forschungsstand, Entwicklungs-Bedingungen","Imposta promemoria: aroma, camminata e sorprese col compagno, ricerche, requisiti di evoluzione"],["a1",2,"Recheck research","Forschung noch einmal prüfen","Ricontrolla le ricerche"],["a2",2,"Long-distance ones for trading","Von weit her: zum Tauschen","Quelli di lunga distanza: da scambiare"],["a3",2,"Medal Pokémon to evolve (types, XXS, XXL, regional)","Pokémon für Medaillen entwickeln (Typen, XXS, XXL, regional)","Pokémon da evolvere per le medaglie (tipi, XXS, XXL, regionali)"],["a4",2,"Pokémon with legacy moves","Pokémon mit Legacy-Attacken","Pokémon con mosse esclusive"],["a5",2,"Shadow Pokémon to purify","Crypto-Pokémon zum Erlösen","Pokémon ombra da purificare"]];
 const MINFO = Object.fromEntries(MEDALS.map(m=>[m[0].toLowerCase(),m]));
 
 /* ---------- state ---------- */
 const N = DATA.species.length, CAUGHT = 20, KEY='shotgunelli.v1';
-const fresh = ()=>({v:1,lang:null,marks:{},medals:MEDALS.map(m=>({n:m[0],t:m[1],c:0,miss:''})),buddies:[],perDay:6,started:false});
+const fresh = ()=>({v:1,lang:null,marks:{},medals:MEDALS.map(m=>({n:m[0],t:m[1],c:0,miss:''})),buddies:[],perDay:6,started:false,ck:{p:0,done:{},off:{},own:[]}});
 let storageOk = true, S = fresh();
 try{ const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(fresh(),JSON.parse(raw)); localStorage.setItem(KEY+'.t','1'); localStorage.removeItem(KEY+'.t'); }catch(e){storageOk=false}
 if(!S.lang){ const nl=(navigator.language||'en').slice(0,2); S.lang = L[nl]?nl:'en'; }
@@ -192,9 +202,9 @@ const UI={view:'home',mode:'list',region:-1,attr:2,filter:'all',listFilter:'all'
 const hist=[];
 const T = ()=>L[S.lang];
 function persist(){ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storageOk=false} }
-function snapshot(){ hist.push(JSON.stringify([S.marks,S.medals,S.buddies])); if(hist.length>30) hist.shift(); }
+function snapshot(){ hist.push(JSON.stringify([S.marks,S.medals,S.buddies,S.ck])); if(hist.length>30) hist.shift(); }
 function commit(){ S.started=true; persist(); }
-function undo(){ const h=hist.pop(); if(!h) return; [S.marks,S.medals,S.buddies]=JSON.parse(h); persist(); hideToast(); closeModal(); render(true); }
+function undo(){ const h=hist.pop(); if(!h) return; [S.marks,S.medals,S.buddies,S.ck]=JSON.parse(h); persist(); hideToast(); closeModal(); render(true); }
 
 /* ---------- helpers ---------- */
 const $ = s=>document.querySelector(s);
@@ -242,12 +252,12 @@ const bDays = b=>Math.ceil(bLeft(b)/Math.max(1,S.perDay));
 const bHearts = b=>b.earned>=300?4:b.earned>=150?3:b.earned>=70?2:b.earned>=1?1:0;
 
 /* ---------- chrome ---------- */
-const ICON={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',dex:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3.5"/><path d="M8 17h8"/>',medals:'<circle cx="12" cy="14" r="6"/><path d="M8.5 9L6 3h4l2 4 2-4h4l-2.5 6"/>',buddy:'<path d="M12 20s-8-4.8-8-11a4.3 4.3 0 018-2.3A4.3 4.3 0 0120 9c0 6.2-8 11-8 11z"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
+const ICON={check:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9zM8 13l3 3 5-6"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',dex:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3.5"/><path d="M8 17h8"/>',medals:'<circle cx="12" cy="14" r="6"/><path d="M8.5 9L6 3h4l2 4 2-4h4l-2.5 6"/>',buddy:'<path d="M12 20s-8-4.8-8-11a4.3 4.3 0 018-2.3A4.3 4.3 0 0120 9c0 6.2-8 11-8 11z"/>',more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'};
 function chrome(){
   document.documentElement.lang=S.lang;
   $('#subtitle').textContent=T().sub;
   $('#langs').innerHTML=['de','en','it'].map(l=>`<button data-act="lang" data-v="${l}" aria-pressed="${S.lang===l}">${l.toUpperCase()}</button>`).join('');
-  $('#nav').innerHTML=['home','dex','medals','buddy','more'].map(v=>`<button data-act="view" data-v="${v}" ${UI.view===v?'aria-current="page"':''}><svg viewBox="0 0 24 24">${ICON[v]}</svg>${T()[v]}</button>`).join('');
+  $('#nav').innerHTML=['home','dex','medals','buddy','check','more'].map(v=>`<button data-act="view" data-v="${v}" ${UI.view===v?'aria-current="page"':''}><svg viewBox="0 0 24 24">${ICON[v]}</svg>${T()[v]}</button>`).join('');
 }
 
 /* ---------- views ---------- */
@@ -272,8 +282,9 @@ function matches(n){
   if(/^#?\d+$/.test(q)) return String(n).startsWith(String(+q.replace('#','')));
   const s=sp(n); return [s[0],s[1],s[2]].some(x=>x&&fold(x).includes(q));
 }
+const searchWide = ()=>UI.region>=0 && UI.q.trim()!=='' && !inRegion(UI.region).some(matches) && ALL.some(matches);
 function shown(){
-  let list=inRegion(UI.region).filter(matches);
+  let list=inRegion(searchWide()?-1:UI.region).filter(matches);
   if(UI.mode==='quick'){
     const a=UI.attr; list=list.filter(n=>applicable(n,a));
     if(UI.filter==='miss') list=list.filter(n=>!has(n,a));
@@ -290,9 +301,10 @@ function rowHTML(n){
 }
 function countLine(){ if(UI.mode!=='quick') return `${shown().length}`; const [a,b]=count(inRegion(UI.region),UI.attr); return `${catLabel(UI.attr)}: ${a} / ${b}`; }
 function resultsHTML(){
-  const list=shown(); if(!list.length) return `<p class="muted">${T().nothing}</p>`;
-  if(UI.mode==='list') return list.map(rowHTML).join('');
-  return `<div class="grid">${list.map(n=>`<button class="tile" data-act="tile" data-v="${n}" aria-pressed="${has(n,UI.attr)}"><small>#${n}</small>${esc(nameOf(n))}</button>`).join('')}</div>`;
+  const list=shown(), note=searchWide()?`<p class="muted">${T().wide(regionName(DATA.regions[UI.region]))}</p>`:'';
+  if(!list.length) return note+`<p class="muted">${T().nothing}</p>`;
+  if(UI.mode==='list') return note+list.map(rowHTML).join('');
+  return note+`<div class="grid">${list.map(n=>`<button class="tile" data-act="tile" data-v="${n}" aria-pressed="${has(n,UI.attr)}"><small>#${n}</small>${esc(nameOf(n))}</button>`).join('')}</div>`;
 }
 function vDex(){
   const t=T(), quick=UI.mode==='quick';
@@ -326,6 +338,21 @@ function vBuddy(){
    <div class="split muted num"><span>${bLeft(b)} ${t.toBest}</span><span>≈ ${bDays(b)} ${t.days}</span></div></div>
    <div class="row">${b.earned<300?`<button data-act="heart" data-v="${i}" data-n="1">+1</button><button data-act="heart" data-v="${i}" data-n="${S.perDay}">+${S.perDay} ${t.today}</button>`:`<button class="primary" data-act="finish" data-v="${i}">✓ ${t.finish}</button>`}<span class="grow"></span><button data-act="editBuddy" data-v="${i}">${t.edit}</button></div></div>`).join('')}</div>`;
 }
+const ckItems = p=>CHECK.filter(c=>c[1]===p&&!S.ck.off[c[0]]).map(c=>({id:c[0],text:c[{en:2,de:3,it:4}[S.lang]]})).concat(S.ck.own.filter(o=>o.p===p).map(o=>({id:o.id,text:o.t})));
+function vCheck(){
+  const t=T(), p=S.ck.p, edit=UI.ckEdit;
+  const tabs=t.ph.map((l,i)=>{const it=ckItems(i); return `<button data-act="ckPhase" data-v="${i}" aria-pressed="${p===i}">${l}<small>${it.filter(x=>S.ck.done[x.id]).length} / ${it.length}</small></button>`}).join('');
+  let grouped=false;
+  const rows=ckItems(p).map(x=>{
+    let h=''; if(!grouped&&/^a[2-5]$/.test(x.id)){ grouped=true; h=`<h2>${t.ckGroup}</h2>`; }
+    return h+`<div class="ck"><button class="ckb" data-act="ckTick" data-v="${x.id}" aria-pressed="${!!S.ck.done[x.id]}"><i></i><span>${esc(x.text)}</span></button>${edit?`<button data-act="ckDel" data-v="${x.id}" aria-label="${t.del}">✕</button>`:''}</div>`;
+  }).join('');
+  return `<div class="sticky"><div class="seg ckseg">${tabs}</div></div>${warnCard()}${rows}
+  <div class="stack" style="margin-top:12px">
+  ${edit?`<div class="row" style="flex-wrap:nowrap"><input id="ckn" placeholder="${t.ckNew}" maxlength="200"><button class="primary" data-act="ckAdd">${t.ckAdd}</button></div>${Object.keys(S.ck.off).length?`<button data-act="ckRestore">${t.ckRestore}</button>`:''}`:''}
+  <button data-act="ckEdit">${edit?t.ckFin:t.edit}</button>
+  ${edit?'':`<button data-act="ckReset">${t.ckReset}</button>`}</div>`;
+}
 function vMore(){
   const t=T();
   return `<h2>${t.data}</h2><div class="card stack"><span class="muted">${t.dataX}</span></div>
@@ -338,7 +365,7 @@ function render(keep){
   const main=$('#main'), y=main.scrollTop, chips={};
   main.querySelectorAll('[data-keep]').forEach(e=>chips[e.dataset.keep]=e.scrollLeft);
   chrome();
-  main.innerHTML={home:vHome,dex:vDex,medals:vMedals,buddy:vBuddy,more:vMore}[UI.view]();
+  main.innerHTML={home:vHome,dex:vDex,medals:vMedals,buddy:vBuddy,check:vCheck,more:vMore}[UI.view]();
   main.querySelectorAll('[data-keep]').forEach(e=>e.scrollLeft=chips[e.dataset.keep]||0);
   main.scrollTop = (keep||lastView===UI.view)?y:0; lastView=UI.view;
 }
@@ -457,6 +484,13 @@ const A={
   delBuddy:()=>{ snapshot(); S.buddies.splice(modalState.buddy,1); commit(); closeModal(); render(true); toast(T().removed,true); },
   finish:v=>{ const b=S.buddies[+v]; snapshot(); S.buddies.splice(+v,1); const m=S.medals.find(x=>x.n.toLowerCase()==='best buddy'); if(m) m.c=(+m.c||0)+1; commit(); render(true); toast(`${b.name} ✓ · Best buddy ${m?m.c:''}`,true); },
   reset:()=>ask(T().resetQ,()=>{ snapshot(); const l=S.lang; S=fresh(); S.lang=l; persist(); render(); toast(T().removed,true); }),
+  ckPhase:v=>{S.ck.p=+v; persist(); render(true); $('#main').scrollTop=0;},
+  ckTick:v=>{ snapshot(); if(S.ck.done[v]) delete S.ck.done[v]; else S.ck.done[v]=1; commit(); hideToast(); render(true); },
+  ckEdit:()=>{UI.ckEdit=!UI.ckEdit; render(true);},
+  ckDel:v=>{ snapshot(); if(CHECK.some(c=>c[0]===v)) S.ck.off[v]=1; else S.ck.own=S.ck.own.filter(o=>o.id!==v); delete S.ck.done[v]; commit(); render(true); toast(T().removed,true); },
+  ckAdd:()=>{ const text=$('#ckn').value.trim(); if(!text) return; snapshot(); S.ck.own.push({id:'x'+Date.now().toString(36),p:S.ck.p,t:text}); commit(); render(true); },
+  ckRestore:()=>{ snapshot(); S.ck.off={}; commit(); render(true); },
+  ckReset:()=>{ if(!Object.keys(S.ck.done).length) return; snapshot(); S.ck.done={}; S.ck.p=0; commit(); render(); $('#main').scrollTop=0; toast(T().removed,true); },
   close:closeModal, undo,
   yes:()=>{ const f=onOk; closeModal(); f&&f(); },
   bg:(v,el,ev)=>{ if(ev.target===el) closeModal(); }
@@ -465,7 +499,7 @@ function updateRow(n){ const r=$('#r'+n); if(r) r.outerHTML=rowHTML(n); if(UI.vi
 document.addEventListener('click',ev=>{ const el=ev.target.closest('[data-act]'); if(!el) return; const f=A[el.dataset.act]; if(f) f(el.dataset.v,el,ev); });
 document.addEventListener('input',ev=>{ if(ev.target.id==='q'){ UI.q=ev.target.value; refreshResults(); } });
 document.addEventListener('change',ev=>{ if(ev.target.id==='lf'){ UI.listFilter=ev.target.value; refreshResults(); } });
-document.addEventListener('keydown',ev=>{ if(ev.key==='Escape') closeModal(); });
+document.addEventListener('keydown',ev=>{ if(ev.key==='Escape') closeModal(); if(ev.key==='Enter'&&ev.target.id==='ckn') A.ckAdd(); });
 render();
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
